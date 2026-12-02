@@ -1,0 +1,6 @@
+{
+  "name": "ModuBoard",
+  "description": "Teclado modular para smartphone com arquitetura e estética GNOME Libadwaita, Estúdio de Temas (.modutheme), 10 módulos configuráveis e prévia IME interativa com Slot Superior de IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
