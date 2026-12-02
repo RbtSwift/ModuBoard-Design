@@ -55,7 +55,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       >
         {/* Search Input Header */}
         <div className="flex items-center gap-2.5 px-4 py-3 bg-white dark:bg-[#2C2C2C] border-b border-[#E2E8F0] dark:border-[#3A3A3A]">
-          <Search className="w-4 h-4 text-[#3584E4] dark:text-[#62A0EA] shrink-0" />
+          <Search className="w-4 h-4 text-[#FF6EA0] dark:text-[#FF8BB3] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -106,7 +106,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                 className="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl hover:bg-white dark:hover:bg-[#323232] transition-colors text-left cursor-pointer"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#3584E4] dark:text-[#62A0EA]">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#D93870] dark:text-[#FF8BB3]">
                     {item.isAdvanced && <SlidersHorizontal className="w-3 h-3" />}
                     <span>{item.breadcrumb}</span>
                   </div>

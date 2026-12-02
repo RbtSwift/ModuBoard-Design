@@ -25,11 +25,11 @@ export const AdwSwitch: React.FC<AdwSwitchProps> = ({
         e.stopPropagation();
         if (!disabled) onChange(!checked);
       }}
-      className={`relative inline-flex h-[26px] w-[46px] shrink-0 items-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3584E4] dark:focus-visible:ring-[#62A0EA] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#2A2A2A] ${
+      className={`relative inline-flex h-[26px] w-[46px] shrink-0 items-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6EA0] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#2A2A2A] ${
         disabled ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'
       } ${
         checked
-          ? 'bg-[#3584E4] dark:bg-[#62A0EA]'
+          ? 'bg-[#FF6EA0]'
           : 'bg-[#D5D8DC] dark:bg-[#484848]'
       }`}
     >
@@ -195,7 +195,7 @@ export const AdwSliderRow: React.FC<AdwSliderRowProps> = ({
             </div>
           )}
         </div>
-        <span className="text-[12.5px] font-semibold font-mono tabular-nums text-[#3584E4] dark:text-[#62A0EA] shrink-0">
+        <span className="text-[12.5px] font-semibold font-mono tabular-nums text-[#D93870] dark:text-[#FF8BB3] shrink-0">
           {formatted}
         </span>
       </div>
@@ -208,7 +208,7 @@ export const AdwSliderRow: React.FC<AdwSliderRowProps> = ({
         disabled={disabled}
         onChange={(e) => onChange(Number(e.target.value))}
         style={{
-          background: `linear-gradient(to right, #3584E4 0%, #3584E4 ${pct}%, rgba(148,163,184,0.28) ${pct}%, rgba(148,163,184,0.28) 100%)`,
+          background: `linear-gradient(to right, #FF6EA0 0%, #FF6EA0 ${pct}%, rgba(148,163,184,0.28) ${pct}%, rgba(148,163,184,0.28) 100%)`,
         }}
         className="adw-slider w-full"
       />
@@ -253,7 +253,7 @@ export function AdwSelectRow<T extends string>({
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
         aria-label={title}
-        className="h-9 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 pr-8 text-[13px] font-medium text-[#1E1E1E] dark:text-[#F3F4F6] focus:outline-none focus:ring-2 focus:ring-[#3584E4] dark:focus:ring-[#62A0EA] cursor-pointer sm:max-w-[230px]"
+        className="h-9 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 pr-8 text-[13px] font-medium text-[#1E1E1E] dark:text-[#F3F4F6] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0] cursor-pointer sm:max-w-[230px]"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -448,11 +448,11 @@ export const AdwPillButton: React.FC<AdwPillButtonProps> = ({
     size === 'sm' ? 'h-8 px-3.5 text-[12px]' : 'h-10 px-4 text-[13px]';
   const variantClass = {
     primary:
-      'bg-[#3584E4] hover:bg-[#1C71D8] dark:bg-[#62A0EA] dark:hover:bg-[#3584E4] text-white dark:text-[#101824]',
+      'bg-[#FF6EA0] hover:bg-[#D93870] text-white',
     secondary:
-      'bg-[#3584E4]/12 hover:bg-[#3584E4]/20 dark:bg-[#62A0EA]/18 dark:hover:bg-[#62A0EA]/28 text-[#1C71D8] dark:text-[#99C1F1]',
+      'bg-[#FF6EA0]/14 hover:bg-[#FF6EA0]/22 dark:bg-[#FF6EA0]/20 dark:hover:bg-[#FF6EA0]/30 text-[#D93870] dark:text-[#FFA3C2]',
     outline:
-      'bg-transparent border border-[#3584E4] dark:border-[#62A0EA] text-[#1C71D8] dark:text-[#99C1F1] hover:bg-[#3584E4]/8 dark:hover:bg-[#62A0EA]/12',
+      'bg-transparent border border-[#FF6EA0] text-[#D93870] dark:text-[#FF8BB3] hover:bg-[#FF6EA0]/10 dark:hover:bg-[#FF6EA0]/14',
     danger:
       'bg-[#C01C28]/12 hover:bg-[#C01C28]/20 text-[#C01C28] dark:text-[#F66151]',
   }[variant];

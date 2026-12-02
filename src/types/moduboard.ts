@@ -220,7 +220,7 @@ export interface ModuBoardState {
   modules: {
     ai_assistant: {
       enabled: boolean;
-      provider: 'Gemini' | 'OpenAI' | 'Groq' | 'Customizado OpenAI-compatible';
+      provider: 'Gemini' | 'OpenAI' | 'Groq' | 'OpenRouter' | 'Customizado OpenAI-compatible';
       baseUrl: string;
       apiKey: string;
       model: string;

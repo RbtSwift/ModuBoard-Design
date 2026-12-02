@@ -48,6 +48,12 @@ const MODELS_BY_PROVIDER: Record<
   Gemini: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash-lite'],
   OpenAI: ['gpt-4o-mini', 'gpt-4.1-mini', 'gpt-4.1'],
   Groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768'],
+  OpenRouter: [
+    'google/gemini-2.5-flash',
+    'anthropic/claude-3.7-sonnet',
+    'openai/gpt-4o-mini',
+    'meta-llama/llama-3.3-70b-instruct',
+  ],
   'Customizado OpenAI-compatible': ['local-llm-8b', 'qwen2.5-14b-instruct', 'custom-model'],
 };
 
@@ -237,6 +243,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                   { value: 'Gemini', label: 'Gemini' },
                   { value: 'OpenAI', label: 'OpenAI' },
                   { value: 'Groq', label: 'Groq' },
+                  { value: 'OpenRouter', label: 'OpenRouter' },
                   {
                     value: 'Customizado OpenAI-compatible',
                     label: 'Customizado OpenAI-compatible',
@@ -262,7 +269,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                       updateMod('ai_assistant', { baseUrl: e.target.value })
                     }
                     placeholder="https://seu-endpoint.exemplo/v1"
-                    className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[12.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                    className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[12.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                   />
                 </div>
               )}
@@ -279,7 +286,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                       updateMod('ai_assistant', { apiKey: e.target.value })
                     }
                     placeholder="Cole sua chave de API local do dispositivo"
-                    className="flex-1 h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[12.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                    className="flex-1 h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[12.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                   />
                   <button
                     type="button"
@@ -355,7 +362,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#1E1E1E] dark:text-[#F3F4F6]">
-                      <Sparkles className="w-3.5 h-3.5 text-[#3584E4] dark:text-[#62A0EA]" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#FF6EA0] dark:text-[#FF8BB3]" />
                       <span>{qa.label}</span>
                     </div>
                     <p className="text-[12px] text-[#64748B] dark:text-[#9CA3AF] mt-0.5 leading-snug">
@@ -413,7 +420,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                   value={actionLabel}
                   onChange={(e) => setActionLabel(e.target.value)}
                   placeholder="Ex.: Mais amigável, Em tópicos..."
-                  className="w-full h-11 rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                  className="w-full h-11 rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -425,7 +432,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                   value={actionPrompt}
                   onChange={(e) => setActionPrompt(e.target.value)}
                   placeholder="Descreva como a IA deve transformar o texto digitado..."
-                  className="w-full rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] p-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                  className="w-full rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] p-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                 />
               </div>
               <div className="flex justify-end gap-2">
@@ -519,7 +526,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                       clipboardToolbarKeys: e.target.value,
                     })
                   }
-                  className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                  className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                 />
               </div>
               <AdwSelectRow
@@ -692,7 +699,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                   onClick={() => setShortcutFilter(lang)}
                   className={`px-3 py-1 rounded-full text-[12px] font-semibold cursor-pointer ${
                     shortcutFilter === lang
-                      ? 'bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824]'
+                      ? 'bg-[#FF6EA0] text-white'
                       : 'bg-[#EFEFEF] dark:bg-[#323232] text-[#64748B] dark:text-[#CBD5E1]'
                   }`}
                 >
@@ -716,7 +723,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[13px] font-bold text-[#3584E4] dark:text-[#62A0EA]">
+                        <span className="font-mono text-[13px] font-bold text-[#D93870] dark:text-[#FF8BB3]">
                           {s.trigger}
                         </span>
                         <span className="text-[#94A3B8]">→</span>
@@ -776,7 +783,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                     value={shortcutTrigger}
                     onChange={(e) => setShortcutTrigger(e.target.value)}
                     placeholder="Ex.: @@ ou end"
-                    className="w-full h-10 rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                    className="w-full h-10 rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -804,7 +811,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                   value={shortcutExpansion}
                   onChange={(e) => setShortcutExpansion(e.target.value)}
                   placeholder="Texto completo a expandir..."
-                  className="w-full rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] p-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                  className="w-full rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] p-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                 />
               </div>
               <div className="flex justify-end gap-2">
@@ -871,7 +878,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                     <span
                       className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
                         checked
-                          ? 'bg-[#3584E4] dark:bg-[#62A0EA] border-transparent text-white dark:text-[#101824]'
+                          ? 'bg-[#FF6EA0] border-transparent text-white'
                           : 'border-[#CBD5E1] dark:border-[#525252]'
                       }`}
                     >
@@ -1006,7 +1013,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                 onChange={(e) =>
                   updateMod('key_popups', { customCurrencies: e.target.value })
                 }
-                className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[13px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[13px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
               />
             </div>
             <div className="px-4 py-3.5 border-b border-[#F1F5F9] dark:border-[#363636] space-y-1.5">
@@ -1019,7 +1026,7 @@ export const ModuleDetailScreen: React.FC<ModuleDetailScreenProps> = ({
                 onChange={(e) =>
                   updateMod('key_popups', { customPunctuation: e.target.value })
                 }
-                className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[13px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 font-mono text-[13px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
               />
             </div>
             <AdwToggleRow

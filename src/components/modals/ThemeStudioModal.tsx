@@ -241,8 +241,8 @@ export const ThemeStudioModal: React.FC<ThemeStudioModalProps> = ({
             type="text"
             value={themeName}
             onChange={(e) => setThemeName(e.target.value)}
-            placeholder="Ex.: Adwaita Azul Noturno"
-            className="w-full h-11 rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3.5 text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+            placeholder="Ex.: Adwaita Rosa Noturno"
+            className="w-full h-11 rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3.5 text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
           />
         </div>
 
@@ -284,7 +284,7 @@ export const ThemeStudioModal: React.FC<ThemeStudioModalProps> = ({
                   value={
                     /^#[0-9A-Fa-f]{6}$/.test(colors[token.key])
                       ? colors[token.key]
-                      : '#3584E4'
+                      : '#FF6EA0'
                   }
                   onChange={(e) =>
                     setColors((prev) => ({
@@ -311,7 +311,7 @@ export const ThemeStudioModal: React.FC<ThemeStudioModalProps> = ({
               value={importJson}
               onChange={(e) => setImportJson(e.target.value)}
               placeholder='{"name": "Meu Tema", "colors": {"keyboardBg": "#1E1E1E", ...}}'
-              className="w-full rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] p-2.5 font-mono text-[11.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+              className="w-full rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] p-2.5 font-mono text-[11.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
             />
             <div className="flex justify-end gap-2">
               <AdwPillButton

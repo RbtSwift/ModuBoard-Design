@@ -20,8 +20,8 @@ export const PRESET_THEMES: SavedTheme[] = [
       hintText: '#64748B',
       suggestionText: '#1E1E1E',
       spacebarText: '#64748B',
-      accent: '#3584E4',
-      gestureTrail: '#3584E4',
+      accent: '#FF6EA0',
+      gestureTrail: '#FF6EA0',
     },
   },
   {
@@ -38,8 +38,8 @@ export const PRESET_THEMES: SavedTheme[] = [
       hintText: '#9CA3AF',
       suggestionText: '#E5E7EB',
       spacebarText: '#9CA3AF',
-      accent: '#62A0EA',
-      gestureTrail: '#62A0EA',
+      accent: '#FF6EA0',
+      gestureTrail: '#FF8BB3',
     },
   },
   {
@@ -56,8 +56,8 @@ export const PRESET_THEMES: SavedTheme[] = [
       hintText: '#71717A',
       suggestionText: '#F4F4F5',
       spacebarText: '#A1A1AA',
-      accent: '#62A0EA',
-      gestureTrail: '#62A0EA',
+      accent: '#FF6EA0',
+      gestureTrail: '#FF8BB3',
     },
   },
   {
@@ -65,16 +65,16 @@ export const PRESET_THEMES: SavedTheme[] = [
     name: 'Material Dinâmico',
     preset: true,
     colors: {
-      keyboardBg: '#EAF1FB',
+      keyboardBg: '#FBEAF0',
       keyBg: '#FFFFFF',
-      functionalKeyBg: '#D3E3FD',
-      spacebarBg: '#F6F9FE',
-      keyText: '#0F1D36',
-      hintText: '#49628A',
-      suggestionText: '#16315C',
-      spacebarText: '#3B5987',
-      accent: '#1C71D8',
-      gestureTrail: '#3584E4',
+      functionalKeyBg: '#F7D3E1',
+      spacebarBg: '#FFF7FA',
+      keyText: '#311321',
+      hintText: '#8A4964',
+      suggestionText: '#5C1637',
+      spacebarText: '#873B5C',
+      accent: '#FF6EA0',
+      gestureTrail: '#D93870',
     },
   },
 ];
@@ -295,7 +295,7 @@ export const DEFAULT_STATE: ModuBoardState = {
   // 10 Módulos
   modules: {
     ai_assistant: {
-      enabled: true,
+      enabled: false,
       provider: 'Gemini',
       baseUrl: 'https://api.openai.com/v1',
       apiKey: 'AIzaSy••••••••••••••••••••ModuBoard',
@@ -324,7 +324,7 @@ export const DEFAULT_STATE: ModuBoardState = {
       ],
     },
     clipboard: {
-      enabled: true,
+      enabled: false,
       retentionTime: '24 horas',
       pinnedOnTop: true,
       saveImagesAndFiles: true,
@@ -335,7 +335,7 @@ export const DEFAULT_STATE: ModuBoardState = {
       clipboardBottomLayout: 'Padrão (Colar + Fixar)',
     },
     cursor_touchpad: {
-      enabled: true,
+      enabled: false,
       spacebarHorizontalSwipe: 'Mover cursor',
       spacebarVerticalSwipe: 'Modo touchpad',
       backspaceSwipe: 'Apagar palavras',
@@ -444,9 +444,9 @@ export const CATEGORIES_META: CategoryMeta[] = [
   {
     id: 'languages',
     title: 'Idiomas',
-    accent: '#3584E4',
-    accentTextLight: '#1A5FB4',
-    accentTextDark: '#99C1F1',
+    accent: '#FF6EA0',
+    accentTextLight: '#B82358',
+    accentTextDark: '#FFA3C2',
   },
   {
     id: 'keyboard_layout',
@@ -493,9 +493,9 @@ export const CATEGORIES_META: CategoryMeta[] = [
   {
     id: 'system_about',
     title: 'Sistema & Sobre',
-    accent: '#D93870',
-    accentTextLight: '#A51D58',
-    accentTextDark: '#FFA3C2',
+    accent: '#3584E4',
+    accentTextLight: '#1A5FB4',
+    accentTextDark: '#99C1F1',
   },
 ];
 
@@ -516,8 +516,8 @@ export const MODULES_META: ModuleMeta[] = [
     description: 'Slot superior acoplado acima das teclas para corrigir, formalizar, resumir e traduzir.',
     badge: 'Exclusivo · Slot Superior',
     exclusive: true,
-    accent: '#3584E4',
-    defaultEnabled: true,
+    accent: '#FF6EA0',
+    defaultEnabled: false,
   },
   {
     key: 'clipboard',
@@ -525,7 +525,7 @@ export const MODULES_META: ModuleMeta[] = [
     description: 'Histórico inteligente com itens fixados, retenção configurável e colagem rápida.',
     badge: 'Nativo',
     accent: '#6366F1',
-    defaultEnabled: true,
+    defaultEnabled: false,
   },
   {
     key: 'cursor_touchpad',
@@ -533,7 +533,7 @@ export const MODULES_META: ModuleMeta[] = [
     description: 'Deslize na barra de espaço e na tecla apagar para navegar e editar com precisão.',
     badge: 'Nativo',
     accent: '#0891B2',
-    defaultEnabled: true,
+    defaultEnabled: false,
   },
   {
     key: 'text_expander',
@@ -553,7 +553,7 @@ export const MODULES_META: ModuleMeta[] = [
   },
   {
     key: 'key_popups',
-    title: 'Atalhos nas Teclas (Pop-ups)',
+    title: 'Atalhos nas Teclas',
     description: 'Configure dicas visuais, teclas TLD (.com/.br), moedas e pontuação sob pressão longa.',
     badge: 'Nativo',
     accent: '#E66100',
@@ -561,7 +561,7 @@ export const MODULES_META: ModuleMeta[] = [
   },
   {
     key: 'glide_typing',
-    title: 'Digitação por Deslize (Glide)',
+    title: 'Digitação por Deslize',
     description: 'Deslize o dedo entre letras com trilha personalizável e prévia flutuante dinâmica.',
     badge: 'Nativo',
     accent: '#813D9C',
@@ -569,7 +569,7 @@ export const MODULES_META: ModuleMeta[] = [
   },
   {
     key: 'split_keyboard',
-    title: 'Teclado Dividido (Split)',
+    title: 'Teclado Dividido',
     description: 'Separe o teclado ao meio em telas largas, modo paisagem ou aparelhos dobráveis.',
     badge: 'Nativo',
     accent: '#D93870',
@@ -810,14 +810,14 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
       m.title.toLowerCase(),
       m.description.toLowerCase(),
       m.key.replace('_', ' '),
-      ...(m.key === 'ai_assistant' ? ['gemini', 'openai', 'groq', 'api', 'prompt', 'corrigir', 'formalizar', 'resumir', 'traduzir'] : []),
+      ...(m.key === 'ai_assistant' ? ['gemini', 'openai', 'groq', 'openrouter', 'api', 'prompt', 'corrigir', 'formalizar', 'resumir', 'traduzir'] : []),
       ...(m.key === 'clipboard' ? ['copiar', 'colar', 'historico', 'fixados', 'retencao'] : []),
       ...(m.key === 'cursor_touchpad' ? ['cursor', 'touchpad', 'barra de espaço', 'd-pad', 'apagar'] : []),
       ...(m.key === 'text_expander' ? ['atalho', 'timestamp', '@@', 'end', 'frase'] : []),
       ...(m.key === 'multilingual' ? ['idiomas', 'simultaneos', 'aplicativo', 'troca'] : []),
-      ...(m.key === 'key_popups' ? ['tld', '.com', '.br', 'moedas', 'pontuacao', 'dicas'] : []),
-      ...(m.key === 'glide_typing' ? ['gestos', 'trilha', 'deslize', 'frases', 'biblioteca'] : []),
-      ...(m.key === 'split_keyboard' ? ['dividido', 'dobrado', 'paisagem', 'retrato', 'divisor'] : []),
+      ...(m.key === 'key_popups' ? ['pop-ups', 'popups', 'tld', '.com', '.br', 'moedas', 'pontuacao', 'dicas'] : []),
+      ...(m.key === 'glide_typing' ? ['glide', 'gestos', 'trilha', 'deslize', 'frases', 'biblioteca'] : []),
+      ...(m.key === 'split_keyboard' ? ['split', 'dividido', 'dobrado', 'paisagem', 'retrato', 'divisor'] : []),
       ...(m.key === 'privacy_incognito' ? ['anonimo', 'privacidade', 'contatos', 'aprendizado'] : []),
       ...(m.key === 'physical_keyboard' ? ['fisico', 'bluetooth', 'usb', 'alt'] : []),
     ],

@@ -34,8 +34,8 @@ export const ModuBoardLogo: React.FC<{ size?: number }> = ({ size = 32 }) => {
     >
       <defs>
         <linearGradient id="mbLogoGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#3584E4" />
-          <stop offset="1" stopColor="#1C71D8" />
+          <stop stopColor="#FF6EA0" />
+          <stop offset="1" stopColor="#D93870" />
         </linearGradient>
       </defs>
       <rect width="36" height="36" rx="10" fill="url(#mbLogoGrad)" />
@@ -63,14 +63,14 @@ export const KeyboardHeroIllustration: React.FC<KeyboardHeroIllustrationProps> =
   aiEnabled,
   accentColor,
 }) => {
-  const accent = accentColor || (isDark ? '#62A0EA' : '#3584E4');
-  const frameBg = isDark ? '#202227' : '#EFF3F8';
-  const frameBorder = isDark ? '#3A3E48' : '#D5DFEC';
+  const accent = accentColor || '#FF6EA0';
+  const frameBg = isDark ? '#202227' : '#F4F1F4';
+  const frameBorder = isDark ? '#3A3E48' : '#E5D8E0';
   const keyBg = isDark ? '#32353D' : '#FFFFFF';
-  const fnKeyBg = isDark ? '#292C33' : '#DDE5F0';
-  const keyStroke = isDark ? '#424651' : '#D5DFEC';
-  const slotBg = isDark ? '#1D2939' : '#EBF3FE';
-  const slotBorder = isDark ? '#35537A' : '#B9D6F8';
+  const fnKeyBg = isDark ? '#292C33' : '#EAE0E6';
+  const keyStroke = isDark ? '#424651' : '#E2D6DD';
+  const slotBg = isDark ? '#33202A' : '#FFF0F5';
+  const slotBorder = isDark ? '#6E3550' : '#FFC4D9';
   const textMuted = isDark ? '#94A3B8' : '#64748B';
 
   return (

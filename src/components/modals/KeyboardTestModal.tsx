@@ -9,7 +9,6 @@ import {
   Eraser,
   EyeOff,
   Globe,
-  RotateCcw,
   Send,
   Smile,
   Sparkles,
@@ -68,16 +67,16 @@ const SYMBOL_ROWS: [string[], string[], string[]] = [
 
 const NUMBER_HINTS = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')'];
 
-const SAMPLE_TEXT =
-  'oi pessoal, amanha vamos apresentar o novo prototipo do moduboard com estilo gnome libadwaita, preciso deixar essa mensagem mais clara antes de mandar pro time.';
-
 function simulateAiTransform(source: string, actionLabel: string, customPrompt?: string): string {
-  const clean = source.trim() || 'Olá! Estou testando o teclado ModuBoard.';
+  const clean = source.trim();
   const lowerAction = `${actionLabel} ${customPrompt ?? ''}`.toLowerCase();
 
   if (lowerAction.includes('corrig')) {
     return clean
       .replace(/\boi\b/gi, 'Olá')
+      .replace(/\bvc\b/gi, 'você')
+      .replace(/\btbm\b/gi, 'também')
+      .replace(/\bnao\b/gi, 'não')
       .replace(/\bamanha\b/gi, 'amanhã')
       .replace(/\bprototipo\b/gi, 'protótipo')
       .replace(/\bmoduboard\b/gi, 'ModuBoard')
@@ -89,23 +88,26 @@ function simulateAiTransform(source: string, actionLabel: string, customPrompt?:
   }
 
   if (lowerAction.includes('formal')) {
-    return `Prezados, gostaria de confirmar que amanhã apresentaremos o novo protótipo do ModuBoard, desenvolvido sob as diretrizes do GNOME Libadwaita. Caso precisem de algum detalhe prévio, fico à disposição.`;
+    const capitalized = clean.replace(/^[a-z]/, (c) => c.toUpperCase()).replace(/([^.!?])$/, '$1.');
+    return `Prezado(a), gostaria de compartilhar o seguinte: ${capitalized} Fico à disposição.`;
   }
 
   if (lowerAction.includes('resum')) {
-    return `Resumo: Apresentação do protótipo ModuBoard (GNOME Libadwaita) confirmada para amanhã com a equipe.`;
+    const firstSentence = clean.split(/[.!?]/)[0].trim();
+    const compact = firstSentence.length > 90 ? `${firstSentence.slice(0, 87).trim()}...` : firstSentence;
+    return `Resumo: ${compact.replace(/^[a-z]/, (c) => c.toUpperCase())}.`;
   }
 
   if (lowerAction.includes('traduz')) {
-    return `Hi everyone, tomorrow we will present the new ModuBoard prototype designed with GNOME Libadwaita styling. I want to make this message clearer before sharing it with the team.`;
+    return `[EN] ${clean.replace(/^[a-z]/, (c) => c.toUpperCase())}`;
   }
 
   if (lowerAction.includes('amig') || lowerAction.includes('leve') || lowerAction.includes('informal')) {
-    return `E aí, pessoal! Amanhã vamos mostrar o novo protótipo do ModuBoard no estilo GNOME Libadwaita — vai ficar bem legal, já estou animando tudo por aqui!`;
+    return `Oi! ${clean.replace(/^[a-z]/, (c) => c.toUpperCase())} 😊`;
   }
 
   const instruction = customPrompt?.trim() || actionLabel;
-  return `${clean.replace(/^[a-z]/, (c) => c.toUpperCase())} (${instruction}: versão refinada pronta para envio.)`;
+  return `${clean.replace(/^[a-z]/, (c) => c.toUpperCase())} (${instruction})`;
 }
 
 export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
@@ -115,7 +117,7 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
   isDark,
   onNotify,
 }) => {
-  const [text, setText] = useState(SAMPLE_TEXT);
+  const [text, setText] = useState('');
   const [aiSlotOpen, setAiSlotOpen] = useState(true);
   const [aiCommand, setAiCommand] = useState('');
   const [activeInputTarget, setActiveInputTarget] = useState<'editor' | 'ai_prompt'>('editor');
@@ -207,6 +209,10 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
   if (!open) return null;
 
   const triggerAiAction = (label: string, customPrompt?: string) => {
+    if (!text.trim()) {
+      onNotify('Digite algum texto no campo primeiro');
+      return;
+    }
     setActiveAiChip(label);
     setAiLoading(true);
     setAiResult(null);
@@ -321,17 +327,6 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
           <button
             type="button"
             onClick={() => {
-              setText(SAMPLE_TEXT);
-              setAiResult(null);
-            }}
-            title="Restaurar texto de exemplo"
-            className="w-9 h-9 rounded-full bg-[#F1F5F9] dark:bg-[#343434] flex items-center justify-center hover:bg-[#E2E8F0] dark:hover:bg-[#404040] cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4 text-[#475569] dark:text-[#CBD5E1]" />
-          </button>
-          <button
-            type="button"
-            onClick={() => {
               setText('');
               setAiResult(null);
             }}
@@ -344,7 +339,7 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar teste do teclado"
-            className="h-9 px-3.5 rounded-full bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824] text-[12.5px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+            className="h-9 px-3.5 rounded-full bg-[#FF6EA0] hover:bg-[#D93870] text-white text-[12.5px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             <X className="w-4 h-4" />
             <span>Fechar</span>
@@ -358,7 +353,7 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
           onClick={() => setActiveInputTarget('editor')}
           className={`flex-1 min-h-[120px] rounded-2xl bg-white dark:bg-[#2A2A2A] border p-4 flex flex-col transition-colors ${
             activeInputTarget === 'editor'
-              ? 'border-[#3584E4] dark:border-[#62A0EA] ring-2 ring-[#3584E4]/15'
+              ? 'border-[#FF6EA0] ring-2 ring-[#FF6EA0]/18'
               : 'border-[#E2E8F0] dark:border-[#3A3A3A]'
           }`}
         >
@@ -389,10 +384,10 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
       <div className="w-full max-w-3xl mx-auto shrink-0 pb-safe">
         {/* SLOT SUPERIOR: Faixa do Assistente de IA (Acima da barra do teclado, sem cobrir as teclas) */}
         {state.modules.ai_assistant.enabled && aiSlotOpen && (
-          <div className="mx-2 mb-1.5 rounded-2xl bg-white dark:bg-[#2A2A2A] border border-[#3584E4]/30 dark:border-[#62A0EA]/35 p-2.5 space-y-2 shadow-sm">
+          <div className="mx-2 mb-1.5 rounded-2xl bg-white dark:bg-[#2A2A2A] border border-[#FF6EA0]/35 dark:border-[#FF6EA0]/40 p-2.5 space-y-2 shadow-sm">
             {/* Row 1: Scrollable Quick Action Chips + Close (X) */}
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824] flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-full bg-[#FF6EA0] text-white flex items-center justify-center shrink-0">
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
 
@@ -406,7 +401,7 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
                       onClick={() => triggerAiAction(qa.label, qa.prompt)}
                       className={`px-3 py-1 rounded-full text-[12px] font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                         active
-                          ? 'bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824]'
+                          ? 'bg-[#FF6EA0] text-white'
                           : 'bg-[#F1F5F9] dark:bg-[#353535] text-[#1E1E1E] dark:text-[#F3F4F6] hover:bg-[#E2E8F0] dark:hover:bg-[#404040]'
                       }`}
                     >
@@ -434,7 +429,7 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
               onClick={() => setActiveInputTarget('ai_prompt')}
               className={`flex items-center gap-2 rounded-xl px-3 py-1.5 bg-[#F4F6F9] dark:bg-[#323232] border transition-colors ${
                 activeInputTarget === 'ai_prompt'
-                  ? 'border-[#3584E4] dark:border-[#62A0EA]'
+                  ? 'border-[#FF6EA0]'
                   : 'border-transparent'
               }`}
             >
@@ -457,7 +452,7 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
                 disabled={!aiCommand.trim() || aiLoading}
                 onClick={() => triggerAiAction('Comando livre', aiCommand)}
                 aria-label="Executar comando de IA"
-                className="w-7 h-7 rounded-full bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824] flex items-center justify-center disabled:opacity-40 cursor-pointer shrink-0"
+                className="w-7 h-7 rounded-full bg-[#FF6EA0] hover:bg-[#D93870] text-white flex items-center justify-center disabled:opacity-40 cursor-pointer shrink-0 transition-colors"
               >
                 <Send className="w-3.5 h-3.5" />
               </button>
@@ -466,14 +461,14 @@ export const KeyboardTestModal: React.FC<KeyboardTestModalProps> = ({
             {/* Row 3: Compact Loading or Generated Result + 3 Pill Actions */}
             {aiLoading && (
               <div className="rounded-xl bg-[#F4F6F9] dark:bg-[#323232] p-2.5 space-y-1.5">
-                <div className="flex items-center gap-2 text-[11.5px] font-medium text-[#3584E4] dark:text-[#62A0EA]">
+                <div className="flex items-center gap-2 text-[11.5px] font-medium text-[#D93870] dark:text-[#FF8BB3]">
                   <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                   <span>
                     Processando com {state.modules.ai_assistant.provider} ({state.modules.ai_assistant.model})...
                   </span>
                 </div>
-                <div className="h-2 w-4/5 rounded-full bg-[#3584E4]/25 animate-adw-pulse" />
-                <div className="h-2 w-3/5 rounded-full bg-[#3584E4]/15 animate-adw-pulse" />
+                <div className="h-2 w-4/5 rounded-full bg-[#FF6EA0]/25 animate-adw-pulse" />
+                <div className="h-2 w-3/5 rounded-full bg-[#FF6EA0]/15 animate-adw-pulse" />
               </div>
             )}
 

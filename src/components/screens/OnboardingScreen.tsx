@@ -72,14 +72,14 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
 
   return (
     <div className="relative w-full min-h-screen bg-[#FAFAFA] dark:bg-[#1E1E1E] text-[#1E1E1E] dark:text-[#F3F4F6] flex flex-col pt-safe pb-safe transition-colors duration-200">
-      {/* Subtle Top Cool Adwaita Gradient */}
+      {/* Subtle Top ModuDock Pink Adwaita Gradient */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 h-[300px] z-0"
         style={{
           background: isDark
-            ? 'linear-gradient(180deg, rgba(53, 132, 228, 0.22) 0%, rgba(30, 30, 30, 0.18) 60%, transparent 100%)'
-            : 'linear-gradient(180deg, rgba(53, 132, 228, 0.13) 0%, rgba(235, 244, 255, 0.6) 55%, transparent 100%)',
+            ? 'linear-gradient(180deg, rgba(54, 34, 43, 0.58) 0%, rgba(30, 30, 30, 0.18) 60%, transparent 100%)'
+            : 'linear-gradient(180deg, #FCECF2 0%, rgba(255, 246, 249, 0.65) 55%, transparent 100%)',
         }}
       />
 
@@ -114,7 +114,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-[15px] shrink-0 transition-all duration-300 ${
                     step1Done
                       ? 'bg-[#26A269] text-white scale-105'
-                      : 'bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824]'
+                      : 'bg-[#FF6EA0] text-white'
                   }`}
                 >
                   {step1Done ? <Check className="w-5 h-5 stroke-[2.8]" /> : '1'}
@@ -138,7 +138,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                     className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#26A269]/14 dark:bg-[#26A269]/24 text-[#1D7A4F] dark:text-[#8FF0A4] text-[13px] font-semibold whitespace-nowrap"
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Ativado ✓</span>
+                    <span>Ativado</span>
                   </button>
                 ) : (
                   <AdwPillButton
@@ -172,7 +172,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                     step2Done
                       ? 'bg-[#26A269] text-white scale-105'
                       : step1Done
-                        ? 'bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824]'
+                        ? 'bg-[#FF6EA0] text-white'
                         : 'bg-[#E2E8F0] dark:bg-[#3A3A3A] text-[#64748B] dark:text-[#9CA3AF]'
                   }`}
                 >
@@ -197,7 +197,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                     className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#26A269]/14 dark:bg-[#26A269]/24 text-[#1D7A4F] dark:text-[#8FF0A4] text-[13px] font-semibold whitespace-nowrap cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Selecionado ✓</span>
+                    <span>Selecionado</span>
                   </button>
                 ) : (
                   <AdwPillButton
@@ -217,7 +217,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           {/* PASSO 3: Idioma e Aparência Inicial */}
           <AdwCard className="p-4 sm:p-5 rounded-3xl space-y-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-full bg-[#3584E4]/14 dark:bg-[#62A0EA]/20 text-[#1C71D8] dark:text-[#99C1F1] flex items-center justify-center font-bold text-[15px] shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#FF6EA0]/14 dark:bg-[#FF6EA0]/22 text-[#D93870] dark:text-[#FFA3C2] flex items-center justify-center font-bold text-[15px] shrink-0">
                 3
               </div>
               <div className="min-w-0">
@@ -234,7 +234,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
               {/* Idioma Principal */}
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#64748B] dark:text-[#9CA3AF]">
-                  <Globe className="w-3.5 h-3.5 text-[#3584E4] dark:text-[#62A0EA]" />
+                  <Globe className="w-3.5 h-3.5 text-[#FF6EA0] dark:text-[#FF8BB3]" />
                   <span>Idioma principal</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -247,7 +247,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                         onClick={() => onSelectLanguage(lang.code)}
                         className={`px-3 py-2.5 rounded-xl border text-[13px] font-semibold text-left sm:text-center transition-all cursor-pointer flex items-center justify-between sm:justify-center gap-1.5 ${
                           selected
-                            ? 'bg-[#3584E4]/12 dark:bg-[#62A0EA]/20 border-[#3584E4] dark:border-[#62A0EA] text-[#1C71D8] dark:text-[#99C1F1]'
+                            ? 'bg-[#FF6EA0]/12 dark:bg-[#FF6EA0]/20 border-[#FF6EA0] text-[#D93870] dark:text-[#FFA3C2]'
                             : 'bg-[#F4F6F9] dark:bg-[#303030] border-transparent text-[#475569] dark:text-[#CBD5E1] hover:bg-[#E8EDF4] dark:hover:bg-[#383838]'
                         }`}
                       >
@@ -310,7 +310,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
             onClick={onComplete}
             className={`w-full sm:w-auto sm:min-w-[280px] h-12 px-7 rounded-full font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-all duration-200 ${
               canFinish
-                ? 'bg-[#3584E4] hover:bg-[#1C71D8] dark:bg-[#62A0EA] dark:hover:bg-[#3584E4] text-white dark:text-[#101824] shadow-[0_6px_20px_rgba(53,132,228,0.32)] active:scale-[0.98] cursor-pointer'
+                ? 'bg-[#FF6EA0] hover:bg-[#D93870] dark:bg-[#FF6EA0] dark:hover:bg-[#E04D83] text-white shadow-[0_6px_20px_rgba(255,110,160,0.34)] active:scale-[0.98] cursor-pointer'
                 : 'bg-[#E2E8F0] dark:bg-[#343434] text-[#94A3B8] dark:text-[#6B7280] cursor-not-allowed'
             }`}
           >
@@ -360,7 +360,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 onClick={() => handleChooseIme('moduboard')}
                 className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                   selectedIme === 'moduboard'
-                    ? 'bg-[#3584E4]/10 dark:bg-[#62A0EA]/18 border-[#3584E4] dark:border-[#62A0EA]'
+                    ? 'bg-[#FF6EA0]/10 dark:bg-[#FF6EA0]/18 border-[#FF6EA0]'
                     : 'bg-[#F4F6F9] dark:bg-[#323232] border-transparent hover:bg-[#EAEFF5] dark:hover:bg-[#3A3A3A]'
                 }`}
               >
@@ -378,12 +378,12 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 <span
                   className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
                     selectedIme === 'moduboard'
-                      ? 'border-[#3584E4] dark:border-[#62A0EA]'
+                      ? 'border-[#FF6EA0]'
                       : 'border-[#94A3B8]'
                   }`}
                 >
                   {selectedIme === 'moduboard' && (
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#3584E4] dark:bg-[#62A0EA]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF6EA0]" />
                   )}
                 </span>
               </button>
@@ -394,7 +394,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 onClick={() => handleChooseIme('system')}
                 className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                   selectedIme === 'system'
-                    ? 'bg-[#3584E4]/10 dark:bg-[#62A0EA]/18 border-[#3584E4] dark:border-[#62A0EA]'
+                    ? 'bg-[#FF6EA0]/10 dark:bg-[#FF6EA0]/18 border-[#FF6EA0]'
                     : 'bg-[#F4F6F9] dark:bg-[#323232] border-transparent hover:bg-[#EAEFF5] dark:hover:bg-[#3A3A3A]'
                 }`}
               >
@@ -414,12 +414,12 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 <span
                   className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
                     selectedIme === 'system'
-                      ? 'border-[#3584E4] dark:border-[#62A0EA]'
+                      ? 'border-[#FF6EA0]'
                       : 'border-[#94A3B8]'
                   }`}
                 >
                   {selectedIme === 'system' && (
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#3584E4] dark:bg-[#62A0EA]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF6EA0]" />
                   )}
                 </span>
               </button>

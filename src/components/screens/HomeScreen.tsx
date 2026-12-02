@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   CheckCircle2,
-  Keyboard,
   Monitor,
   Moon,
   Palette,
@@ -53,7 +52,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const categorySubtitles: Record<CategoryId, string> = {
     languages: `${enabledLanguagesCount} ativos · ${activeLang.layout}`,
-    keyboard_layout: `Altura ${state.keyboardHeight}% · ${state.numberRowEnabled ? 'Linha num.' : 'Compacto'}`,
+    keyboard_layout: `${state.keyboardHeight}% · ${state.numberRowEnabled ? 'Linha numérica' : 'Compacto'}`,
     typing_correction: state.autoCorrect
       ? `Correção ${state.autoCorrectConfidence.toLowerCase()}`
       : 'Correção pausada',
@@ -105,10 +104,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <div className="mt-3.5 flex flex-col items-center gap-1">
             <div className="text-[14.5px] font-semibold text-[#1E1E1E] dark:text-[#F3F4F6]">
               {activeLang.name} <span className="text-[#94A3B8] mx-1">·</span>{' '}
-              <span className="text-[#3584E4] dark:text-[#62A0EA]">{activeLang.layout}</span>
+              <span className="text-[#D93870] dark:text-[#FF8BB3]">{activeLang.layout}</span>
             </div>
             <div className="inline-flex items-center gap-1.5 text-[12px] text-[#64748B] dark:text-[#9CA3AF]">
-              <Sparkles className="w-3.5 h-3.5 text-[#3584E4] dark:text-[#62A0EA]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#FF6EA0] dark:text-[#FF8BB3]" />
               <span>
                 Slot Superior de IA{' '}
                 {state.modules.ai_assistant.enabled
@@ -119,17 +118,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
         </div>
 
-        {/* Bottom Divider + Test Keyboard CTA & 3-Option Appearance Switcher */}
-        <div className="pt-3.5 border-t border-[#F1F5F9] dark:border-[#363636] flex flex-wrap items-center justify-between gap-3">
-          <AdwPillButton
-            variant="primary"
-            onClick={onOpenKeyboardTest}
-            className="shadow-xs"
-          >
-            <Keyboard className="w-4 h-4" />
-            <span>Testar Teclado</span>
-          </AdwPillButton>
-
+        {/* Bottom Divider + 3-Option Appearance Switcher */}
+        <div className="pt-3.5 border-t border-[#F1F5F9] dark:border-[#363636] flex items-center justify-center">
           <div
             className="inline-flex items-center rounded-full bg-[#F1F5F9] dark:bg-[#323232] p-1 gap-0.5"
             role="radiogroup"
@@ -169,19 +159,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Faixa de Ação Rápida (Quick Bar estilo ModuDock) */}
       <AdwCard className="px-4 py-3.5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-[#3584E4]/12 dark:bg-[#62A0EA]/20 flex items-center justify-center shrink-0">
-            <Palette className="w-[18px] h-[18px] text-[#1C71D8] dark:text-[#99C1F1]" />
+          <div className="w-9 h-9 rounded-xl bg-[#FF6EA0]/14 dark:bg-[#FF6EA0]/22 flex items-center justify-center shrink-0">
+            <Palette className="w-[18px] h-[18px] text-[#D93870] dark:text-[#FFA3C2]" />
           </div>
-          <div className="min-w-0">
-            <div className="text-[14px] font-semibold text-[#1E1E1E] dark:text-[#F3F4F6] truncate">
-              Estúdio de Temas (.modutheme)
+          <div className="min-w-0 flex-1">
+            <div className="text-[14px] font-semibold text-[#1E1E1E] dark:text-[#F3F4F6] leading-snug">
+              Estúdio de Temas
             </div>
-            <div className="text-[12px] text-[#64748B] dark:text-[#9CA3AF] truncate">
-              Tema atual: {activeTheme.name}
+            <div className="text-[12px] text-[#64748B] dark:text-[#9CA3AF] leading-snug">
+              Atual: {activeTheme.name}
             </div>
           </div>
         </div>
-        <AdwPillButton variant="outline" size="sm" onClick={onOpenThemeStudio}>
+        <AdwPillButton variant="outline" size="sm" onClick={onOpenThemeStudio} className="shrink-0">
           Personalizar
         </AdwPillButton>
       </AdwCard>

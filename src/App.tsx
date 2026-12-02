@@ -20,21 +20,42 @@ import {
   SearchIndexItem,
 } from './types/moduboard';
 
-const STORAGE_KEY = 'moduboard_state_v1';
+const LEGACY_STORAGE_KEYS = ['moduboard_state_v1', 'moduboard_state_v2'];
+const STORAGE_KEY = 'moduboard_state_v3';
 
 function loadInitialState(): ModuBoardState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
-    const parsed = JSON.parse(raw);
-    return {
-      ...DEFAULT_STATE,
-      ...parsed,
-      modules: {
-        ...DEFAULT_STATE.modules,
-        ...(parsed.modules ?? {}),
-      },
-    };
+    const rawV3 = localStorage.getItem(STORAGE_KEY);
+    if (rawV3) {
+      const parsed = JSON.parse(rawV3);
+      return {
+        ...DEFAULT_STATE,
+        ...parsed,
+        modules: {
+          ...DEFAULT_STATE.modules,
+          ...(parsed.modules ?? {}),
+        },
+      };
+    }
+
+    // Migrate from v2 while ensuring all 10 modules start disabled
+    const rawV2 = localStorage.getItem('moduboard_state_v2');
+    LEGACY_STORAGE_KEYS.forEach((key) => {
+      if (localStorage.getItem(key) !== null) {
+        localStorage.removeItem(key);
+      }
+    });
+
+    if (rawV2) {
+      const parsedV2 = JSON.parse(rawV2);
+      return {
+        ...DEFAULT_STATE,
+        ...parsedV2,
+        modules: DEFAULT_STATE.modules,
+      };
+    }
+
+    return DEFAULT_STATE;
   } catch {
     return DEFAULT_STATE;
   }
@@ -69,8 +90,14 @@ export default function App() {
     state.appearanceMode === 'dark' ||
     (state.appearanceMode === 'system' && systemDark);
 
-  // Listen to OS dark mode changes
+  // Clear browser Cache Storage once on mount and listen to OS dark mode changes
   useEffect(() => {
+    if (typeof window !== 'undefined' && 'caches' in window) {
+      window.caches
+        .keys()
+        .then((keys) => Promise.all(keys.map((k) => window.caches.delete(k))))
+        .catch(() => {});
+    }
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const handler = (e: MediaQueryListEvent) => setSystemDark(e.matches);
     mq.addEventListener('change', handler);
@@ -248,14 +275,14 @@ export default function App() {
 
   return (
     <div className="relative w-full min-h-screen bg-[#FAFAFA] dark:bg-[#1E1E1E] text-[#1E1E1E] dark:text-[#F3F4F6] transition-colors duration-200">
-      {/* Subtle Top Cool Adwaita Gradient (exact ModuDock 264px backdrop pattern adapted to GNOME Blue) */}
+      {/* Subtle Top ModuDock Pink Adwaita Gradient */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 h-[264px] z-0"
         style={{
           background: isDark
-            ? 'linear-gradient(180deg, rgba(53, 132, 228, 0.19) 0%, rgba(30, 30, 30, 0.2) 60%, transparent 100%)'
-            : 'linear-gradient(180deg, rgba(53, 132, 228, 0.11) 0%, rgba(235, 244, 255, 0.55) 55%, transparent 100%)',
+            ? 'linear-gradient(180deg, rgba(54, 34, 43, 0.55) 0%, rgba(30, 30, 30, 0.2) 60%, transparent 100%)'
+            : 'linear-gradient(180deg, #FCECF2 0%, rgba(255, 246, 249, 0.6) 55%, transparent 100%)',
         }}
       />
 
@@ -282,7 +309,7 @@ export default function App() {
                 title="Reabrir assistente de configuração"
                 className="w-11 h-11 rounded-full bg-white/85 dark:bg-[#2A2A2A]/85 border border-[#E2E8F0] dark:border-[#3A3A3A] hover:bg-white dark:hover:bg-[#333333] flex items-center justify-center transition-colors cursor-pointer shrink-0"
               >
-                <Wand2 className="w-[18px] h-[18px] text-[#3584E4] dark:text-[#62A0EA]" />
+                <Wand2 className="w-[18px] h-[18px] text-[#FF6EA0] dark:text-[#FF8BB3]" />
               </button>
             )}
             <button
@@ -380,14 +407,14 @@ export default function App() {
             <Home
               className={`w-[21px] h-[21px] ${
                 activeTab === 'home'
-                  ? 'text-[#3584E4] dark:text-[#62A0EA]'
+                  ? 'text-[#FF6EA0] dark:text-[#FF8BB3]'
                   : 'text-[#64748B] dark:text-[#9CA3AF]'
               }`}
             />
             <span
               className={`text-[11.5px] font-semibold whitespace-nowrap ${
                 activeTab === 'home'
-                  ? 'text-[#1C71D8] dark:text-[#99C1F1]'
+                  ? 'text-[#D93870] dark:text-[#FFA3C2]'
                   : 'text-[#64748B] dark:text-[#9CA3AF]'
               }`}
             >
@@ -395,13 +422,13 @@ export default function App() {
             </span>
           </button>
 
-          {/* 2. Elevated Center GNOME Blue FAB -> Testar Teclado */}
+          {/* 2. Elevated Center Primary Pink FAB -> Testar Teclado */}
           <button
             type="button"
             onClick={() => setKeyboardTestOpen(true)}
             aria-label="Testar Teclado"
             title="Testar Teclado (IME + Slot Superior de IA)"
-            className="absolute left-1/2 -translate-x-1/2 -top-6 w-14 h-14 rounded-full bg-[#3584E4] hover:bg-[#1C71D8] dark:bg-[#62A0EA] dark:hover:bg-[#3584E4] text-white dark:text-[#101824] shadow-[0_6px_20px_rgba(53,132,228,0.42)] flex items-center justify-center transition-transform duration-150 active:scale-95 cursor-pointer ring-4 ring-[#FAFAFA] dark:ring-[#1E1E1E]"
+            className="absolute left-1/2 -translate-x-1/2 -top-6 w-14 h-14 rounded-full bg-[#FF6EA0] hover:bg-[#D93870] dark:bg-[#FF6EA0] dark:hover:bg-[#E04D83] text-white shadow-[0_6px_20px_rgba(255,110,160,0.42)] flex items-center justify-center transition-transform duration-150 active:scale-95 cursor-pointer ring-4 ring-[#FAFAFA] dark:ring-[#1E1E1E]"
           >
             <Keyboard className="w-6 h-6" />
           </button>
@@ -415,14 +442,14 @@ export default function App() {
             <LayoutGrid
               className={`w-[21px] h-[21px] ${
                 activeTab === 'modules'
-                  ? 'text-[#3584E4] dark:text-[#62A0EA]'
+                  ? 'text-[#FF6EA0] dark:text-[#FF8BB3]'
                   : 'text-[#64748B] dark:text-[#9CA3AF]'
               }`}
             />
             <span
               className={`text-[11.5px] font-semibold whitespace-nowrap ${
                 activeTab === 'modules'
-                  ? 'text-[#1C71D8] dark:text-[#99C1F1]'
+                  ? 'text-[#D93870] dark:text-[#FFA3C2]'
                   : 'text-[#64748B] dark:text-[#9CA3AF]'
               }`}
             >

@@ -38,7 +38,7 @@ export const ModulesScreen: React.FC<ModulesScreenProps> = ({
         <button
           type="button"
           onClick={onResetModules}
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold text-[#1C71D8] dark:text-[#99C1F1] hover:bg-[#3584E4]/10 dark:hover:bg-[#62A0EA]/15 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold text-[#D93870] dark:text-[#FFA3C2] hover:bg-[#FF6EA0]/12 dark:hover:bg-[#FF6EA0]/18 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Redefinir padrão</span>
@@ -53,7 +53,7 @@ export const ModulesScreen: React.FC<ModulesScreenProps> = ({
             <AdwCard
               key={mod.key}
               onClick={() => onOpenModule(mod.key)}
-              className="p-4 bg-[#3584E4]/[0.06] dark:bg-[#62A0EA]/[0.12] border-[#3584E4]/25 dark:border-[#62A0EA]/30"
+              className="p-4 bg-[#FF6EA0]/[0.07] dark:bg-[#FF6EA0]/[0.14] border-[#FF6EA0]/30 dark:border-[#FF6EA0]/35"
             >
               <div className="flex items-center gap-3.5">
                 <div
@@ -68,7 +68,7 @@ export const ModulesScreen: React.FC<ModulesScreenProps> = ({
                     <span className="text-[15px] font-semibold text-[#1E1E1E] dark:text-[#F3F4F6]">
                       {mod.title}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#1C71D8] dark:text-[#99C1F1]">
+                    <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#D93870] dark:text-[#FFA3C2]">
                       <Sparkles className="w-3 h-3" />
                       {mod.badge}
                     </span>
@@ -113,15 +113,10 @@ export const ModulesScreen: React.FC<ModulesScreenProps> = ({
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[14px] font-semibold text-[#1E1E1E] dark:text-[#F3F4F6] truncate">
-                      {mod.title}
-                    </span>
-                    <span className="text-[11px] font-medium text-[#64748B] dark:text-[#9CA3AF] shrink-0">
-                      · {mod.badge}
-                    </span>
+                  <div className="text-[14px] font-semibold text-[#1E1E1E] dark:text-[#F3F4F6] leading-snug">
+                    {mod.title}
                   </div>
-                  <p className="text-[12px] text-[#64748B] dark:text-[#9CA3AF] mt-0.5 line-clamp-1">
+                  <p className="text-[12px] text-[#64748B] dark:text-[#9CA3AF] mt-0.5 leading-snug line-clamp-2">
                     {mod.description}
                   </p>
                 </div>

@@ -235,7 +235,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                           {lang.name}
                         </span>
                         {isActive && (
-                          <span className="text-[11px] font-semibold text-[#3584E4] dark:text-[#62A0EA]">
+                          <span className="text-[11px] font-semibold text-[#D93870] dark:text-[#FF8BB3]">
                             · Principal
                           </span>
                         )}
@@ -295,7 +295,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                       }}
                       className={`px-3.5 py-2 rounded-full text-[12.5px] font-semibold transition-all cursor-pointer ${
                         selected
-                          ? 'bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824]'
+                          ? 'bg-[#FF6EA0] text-white'
                           : 'bg-[#F1F5F9] dark:bg-[#343434] text-[#475569] dark:text-[#CBD5E1] hover:bg-[#E2E8F0] dark:hover:bg-[#3F3F3F]'
                       }`}
                     >
@@ -313,14 +313,14 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
           {/* Highlighted Shortcut Card -> Módulo: Modo Multilíngue */}
           <AdwCard
             onClick={() => onOpenModule('multilingual')}
-            className="p-4 bg-[#3584E4]/[0.07] dark:bg-[#62A0EA]/[0.13] border-[#3584E4]/25 dark:border-[#62A0EA]/30 flex items-center justify-between gap-3"
+            className="p-4 bg-[#FF6EA0]/[0.07] dark:bg-[#FF6EA0]/[0.14] border-[#FF6EA0]/30 dark:border-[#FF6EA0]/35 flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-full bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#FF6EA0] text-white flex items-center justify-center shrink-0">
                 <Languages className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-[14px] font-semibold text-[#1A5FB4] dark:text-[#99C1F1]">
+                <div className="text-[14px] font-semibold text-[#B82358] dark:text-[#FFA3C2]">
                   Módulo: Modo Multilíngue
                 </div>
                 <div className="text-[12px] text-[#64748B] dark:text-[#CBD5E1]">
@@ -328,7 +328,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#3584E4] dark:text-[#62A0EA] shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#FF6EA0] dark:text-[#FF8BB3] shrink-0" />
           </AdwCard>
 
           <AdwAdvancedAccordion forceOpen={forceOpenAdvanced}>
@@ -626,7 +626,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                   value={newLayoutName}
                   onChange={(e) => setNewLayoutName(e.target.value)}
                   placeholder="Ex.: PT-BR Compacto Dev"
-                  className="w-full h-11 rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                  className="w-full h-11 rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -641,7 +641,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                       onClick={() => setNewLayoutBase(opt)}
                       className={`px-3 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer ${
                         newLayoutBase === opt
-                          ? 'bg-[#3584E4] text-white'
+                          ? 'bg-[#FF6EA0] text-white'
                           : 'bg-[#F1F5F9] dark:bg-[#363636] text-[#64748B] dark:text-[#CBD5E1]'
                       }`}
                     >
@@ -849,7 +849,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                       <div
                         className={`relative w-full aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all ${
                           selected
-                            ? 'border-[#3584E4] dark:border-[#62A0EA]'
+                            ? 'border-[#FF6EA0]'
                             : 'border-[#E2E8F0] dark:border-[#3A3A3A]'
                         }`}
                       >
@@ -862,7 +862,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                           <MiniThemeThumb dark={opt.id === 'dark'} />
                         )}
                         {selected && (
-                          <span className="absolute right-1.5 bottom-1.5 w-4 h-4 rounded-full bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824] flex items-center justify-center">
+                          <span className="absolute right-1.5 bottom-1.5 w-4 h-4 rounded-full bg-[#FF6EA0] text-white flex items-center justify-center">
                             <Check className="w-2.5 h-2.5 stroke-[3]" />
                           </span>
                         )}
@@ -870,7 +870,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                       <span
                         className={`text-[12px] font-semibold ${
                           selected
-                            ? 'text-[#1C71D8] dark:text-[#99C1F1]'
+                            ? 'text-[#D93870] dark:text-[#FFA3C2]'
                             : 'text-[#64748B] dark:text-[#9CA3AF]'
                         }`}
                       >
@@ -906,7 +906,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                     }}
                     className={`rounded-2xl p-3 border text-left transition-all cursor-pointer ${
                       selected
-                        ? 'border-[#3584E4] dark:border-[#62A0EA] ring-2 ring-[#3584E4]/20 bg-white dark:bg-[#2A2A2A]'
+                        ? 'border-[#FF6EA0] ring-2 ring-[#FF6EA0]/22 bg-white dark:bg-[#2A2A2A]'
                         : 'border-[#E2E8F0] dark:border-[#3A3A3A] bg-white dark:bg-[#2A2A2A] hover:border-[#94A3B8]'
                     }`}
                   >
@@ -955,7 +955,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                         </div>
                       </div>
                       {selected && (
-                        <span className="w-5 h-5 rounded-full bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824] flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-full bg-[#FF6EA0] text-white flex items-center justify-center shrink-0">
                           <Check className="w-3 h-3 stroke-[3]" />
                         </span>
                       )}
@@ -1077,7 +1077,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                   onUpdate((p) => ({ ...p, spacebarCustomText: e.target.value }))
                 }
                 placeholder="Vazio usa o idioma ativo (ex.: Português)"
-                className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                className="w-full h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
               />
             </div>
             <AdwSelectRow
@@ -1128,7 +1128,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                     }}
                     className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left cursor-pointer ${
                       state.customIconsPreset === preset
-                        ? 'border-[#3584E4] bg-[#3584E4]/10 text-[#1C71D8] dark:text-[#99C1F1]'
+                        ? 'border-[#FF6EA0] bg-[#FF6EA0]/12 text-[#D93870] dark:text-[#FFA3C2]'
                         : 'border-[#E2E8F0] dark:border-[#3A3A3A] bg-white dark:bg-[#2F2F2F]'
                     }`}
                   >
@@ -1196,7 +1196,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                         }}
                         className={`w-11 h-11 rounded-full text-[22px] flex items-center justify-center transition-all cursor-pointer ${
                           selected
-                            ? 'bg-[#3584E4]/15 dark:bg-[#62A0EA]/25 ring-2 ring-[#3584E4] dark:ring-[#62A0EA] scale-105'
+                            ? 'bg-[#FF6EA0]/15 dark:bg-[#FF6EA0]/25 ring-2 ring-[#FF6EA0] scale-105'
                             : 'bg-[#F4F6F9] dark:bg-[#323232] hover:bg-[#E2E8F0] dark:hover:bg-[#3E3E3E]'
                         }`}
                       >
@@ -1303,7 +1303,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                       onClick={() => onUpdate((p) => ({ ...p, topBarMode: mode }))}
                       className={`px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-left transition-all cursor-pointer border ${
                         selected
-                          ? 'bg-[#3584E4]/12 dark:bg-[#62A0EA]/20 border-[#3584E4] dark:border-[#62A0EA] text-[#1C71D8] dark:text-[#99C1F1]'
+                          ? 'bg-[#FF6EA0]/12 dark:bg-[#FF6EA0]/20 border-[#FF6EA0] text-[#D93870] dark:text-[#FFA3C2]'
                           : 'bg-[#F4F6F9] dark:bg-[#303030] border-transparent text-[#475569] dark:text-[#CBD5E1]'
                       }`}
                     >
@@ -1365,7 +1365,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                     title={item.pinned ? 'Desafixar' : 'Fixar na barra'}
                     className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                       item.pinned
-                        ? 'bg-[#3584E4]/15 text-[#1C71D8] dark:text-[#99C1F1]'
+                        ? 'bg-[#FF6EA0]/15 text-[#D93870] dark:text-[#FFA3C2]'
                         : 'text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#363636]'
                     }`}
                   >
@@ -1445,7 +1445,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                 onChange={(e) =>
                   onUpdate((p) => ({ ...p, customKeycodesMap: e.target.value }))
                 }
-                className="w-full rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] p-3 font-mono text-[12.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                className="w-full rounded-xl bg-white dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] p-3 font-mono text-[12.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
               />
               <div className="flex justify-end">
                 <AdwPillButton
@@ -1508,7 +1508,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                     onClick={() => setDictLangFilter(lang)}
                     className={`px-3 py-1 rounded-full text-[12px] font-semibold cursor-pointer ${
                       dictLangFilter === lang
-                        ? 'bg-[#3584E4] dark:bg-[#62A0EA] text-white dark:text-[#101824]'
+                        ? 'bg-[#FF6EA0] text-white'
                         : 'bg-[#F1F5F9] dark:bg-[#343434] text-[#64748B] dark:text-[#CBD5E1]'
                     }`}
                   >
@@ -1523,14 +1523,14 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                   value={newWord}
                   onChange={(e) => setNewWord(e.target.value)}
                   placeholder="Adicionar palavra..."
-                  className="flex-1 h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                  className="flex-1 h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                 />
                 <input
                   type="text"
                   value={newWordShortcut}
                   onChange={(e) => setNewWordShortcut(e.target.value)}
                   placeholder="Atalho (opcional)"
-                  className="sm:w-36 h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#3584E4]"
+                  className="sm:w-36 h-10 rounded-xl bg-[#F4F6F9] dark:bg-[#303030] border border-[#E2E8F0] dark:border-[#3A3A3A] px-3 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#FF6EA0]"
                 />
                 <AdwPillButton type="submit" disabled={!newWord.trim()}>
                   <Plus className="w-4 h-4" />
@@ -1553,7 +1553,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                         <div className="text-[13.5px] font-semibold text-[#1E1E1E] dark:text-[#F3F4F6]">
                           {w.word}
                           {w.shortcut && (
-                            <span className="ml-2 font-mono text-[11.5px] text-[#3584E4] dark:text-[#62A0EA]">
+                            <span className="ml-2 font-mono text-[11.5px] text-[#D93870] dark:text-[#FF8BB3]">
                               ({w.shortcut})
                             </span>
                           )}
@@ -1610,7 +1610,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
                       <span
                         className={
                           dict.kind === 'Principal'
-                            ? 'text-[#3584E4] dark:text-[#62A0EA] font-semibold'
+                            ? 'text-[#D93870] dark:text-[#FF8BB3] font-semibold'
                             : 'text-[#64748B] dark:text-[#9CA3AF]'
                         }
                       >
@@ -1840,7 +1840,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
             <AdwActionRow
               title="Reabrir assistente de configuração"
               subtitle="Voltar para a tela inicial de boas-vindas e ativação em 3 passos"
-              icon={<Wand2 className="w-4 h-4 text-[#3584E4] dark:text-[#62A0EA]" />}
+              icon={<Wand2 className="w-4 h-4 text-[#FF6EA0] dark:text-[#FF8BB3]" />}
               valueText="Abrir"
               onClick={onOpenOnboarding}
             />
@@ -1877,7 +1877,7 @@ export const CategoryDetailScreen: React.FC<CategoryDetailScreenProps> = ({
             <AdwActionRow
               title="Exportar dicionários dinâmicos"
               subtitle="Gera arquivo local com bigramas e estatísticas aprendidas"
-              icon={<FileCode2 className="w-4 h-4 text-[#3584E4] dark:text-[#62A0EA]" />}
+              icon={<FileCode2 className="w-4 h-4 text-[#FF6EA0] dark:text-[#FF8BB3]" />}
               valueText="Exportar"
               onClick={() =>
                 onNotify('Dicionários dinâmicos exportados localmente')
@@ -1913,7 +1913,7 @@ const MiniThemeThumb: React.FC<{ dark: boolean }> = ({ dark }) => (
       />
       <div
         className={`w-2/3 h-2.5 rounded-sm ${
-          dark ? 'bg-[#62A0EA]/40' : 'bg-[#3584E4]/30'
+          dark ? 'bg-[#FF6EA0]/45' : 'bg-[#FF6EA0]/35'
         }`}
       />
     </div>
